@@ -11,5 +11,10 @@ fn main() {
     let bad = business_money::round_amount(5, 0, 2);
     assert(!bad.ok && bad.rc == 2);
     assert(business_money::money_diagnostic(bad.rc) == "non_positive_divisor");
+
+    let b1 = business_money::round_amount(5, 2, 9);
+    assert(!b1.ok && b1.rc == 1);
+    assert(business_money::money_diagnostic(0) == "ok");
+    assert(business_money::money_diagnostic(1) == "unsupported_currency_scale");
     print("E2E OK");
 }

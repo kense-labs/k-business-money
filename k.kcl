@@ -1,6 +1,6 @@
 package {
     name = "business_money"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1881 K 金额与币种精度 (行业与生态 / 业务基础)"
