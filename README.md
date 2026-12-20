@@ -1,6 +1,6 @@
 # k-business-money
 
-K1881 · 金额与币种精度 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1881 · 金额与币种精度 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 精确整数货币金额与银行家舍入 (Half-to-Even)，支持币种精度校验 (0/2/3 位小数) 并拒绝非法分母或精度。
 
@@ -11,7 +11,7 @@ K1881 · 金额与币种精度 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import business_money;`：
 
 ```sh
-k add kense-labs/k-business-money --version "^0.1.0"
+k add kense-labs/k-business-money --version "^0.1.1"
 k lock
 k audit
 ```
