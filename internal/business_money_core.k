@@ -1,4 +1,4 @@
-namespace core;
+namespace business_money_core;
 
 import std;
 

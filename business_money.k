@@ -1,7 +1,7 @@
 namespace business_money;
 
 import std;
-import .internal.core;
+import .internal.business_money_core;
 
 struct RoundedMoney {
     ok:          bool = false,
@@ -17,7 +17,7 @@ fn money_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn round_amount(num: i64, den: i64, scale: i64) -> RoundedMoney {
-    if !core::valid_currency_scale(scale) {
+    if !business_money_core::valid_currency_scale(scale) {
         return RoundedMoney { ok: false, rc: 1, .. };
     }
     if den <= 0 {
