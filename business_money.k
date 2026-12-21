@@ -10,13 +10,13 @@ struct RoundedMoney {
     scale:       i64  = 0,
 }
 
-fn money_diagnostic(rc: i64) -> const u8[:] {
+inline fn money_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_currency_scale"; }
     return "non_positive_divisor";
 }
 
-fn round_amount(num: i64, den: i64, scale: i64) -> RoundedMoney {
+inline fn round_amount(num: i64, den: i64, scale: i64) -> RoundedMoney {
     if !business_money_core::valid_currency_scale(scale) {
         return RoundedMoney { ok: false, rc: 1, .. };
     }
@@ -25,9 +25,9 @@ fn round_amount(num: i64, den: i64, scale: i64) -> RoundedMoney {
     }
     let neg = num < 0;
     let abs_n = if neg { -num } else { num };
-    var q = abs_n / den;
-    let r = abs_n % den;
-    let twice_r = r * 2;
+    var q = ((abs_n as! u64) / (den as! u64)) as! i64;
+    let r = abs_n - q * den;
+    let twice_r = r << 1;
     if twice_r > den {
         q += 1;
     } else if twice_r == den {
